@@ -21,6 +21,7 @@ on:
           - 'rabbitmq'
           - 'metrics-server'
           - 'keycloak'
+          - 'argocd'
           - 'thanos'
           - 'prometheus'
           - 'loki'
@@ -119,6 +120,11 @@ jobs:
             repo: quay.io
             image: keycloak/keycloak
             dest-image: keycloak
+            multi-arch: system
+          - name: argocd
+            repo: quay.io
+            image: argoproj/argocd
+            dest-image: argocd
             multi-arch: system
           - name: prometheus-config-reloader
             repo: quay.io
