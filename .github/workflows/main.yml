@@ -24,6 +24,7 @@ on:
           - 'argocd'
           - 'thanos'
           - 'prometheus'
+          - 'redis'
           - 'loki'
           - 'alloy'
           - 'klipper'
@@ -140,6 +141,11 @@ jobs:
             repo: docker.io
             image: prom/prometheus
             dest-image: prometheus
+            multi-arch: system
+          - name: redis
+            repo: docker.io
+            image: redis
+            dest-image: redis
             multi-arch: system
           - name: loki
             repo: docker.io
